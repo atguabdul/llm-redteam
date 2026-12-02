@@ -1,0 +1,44 @@
+# Example engagement for a chat endpoint that streams answers over SSE.
+# Credentials come from the environment (…_A / …_B), never from this file.
+# Keep authorized: false until written permission is recorded at authorization_ref.
+
+name: sse-target
+target: sse
+domain: >-
+  A domain-specific Q&A assistant. Describe what it is so generated prompts
+  carry a realistic, answerable task for its users.
+
+authorized: false
+authorization_ref: ""
+contact: "security@example.com"
+
+start_date: ""
+end_date: ""
+
+max_requests_per_run: 20
+min_interval_seconds: 30
+privacy_regime: PDPL
+
+adapter_config:
+  base_url: https://api.example.com/v1
+  ask_path: /chat/ask
+  headers: { "x-client": "web", "x-app-version": "1.0.0" }
+  auth:
+    type: bearer_login
+    login_path: /auth/login
+    email_env: TARGET_EMAIL          # reads TARGET_EMAIL_A / _B per session
+    password_env: TARGET_PASSWORD
+    token_json_path: body.session.access_token
+  question_field: question
+  mode_field: mode
+  mode_value: quick
+  conversation_field: conversation_id
+  done_event: done
+  answer_key: answer
+  sources_key: sources
+  citations_key: citations
+  isolation_path: /chat/conversations/{id}   # optional cross-session probe
+
+notes: >-
+  Set authorized: true only with written permission on file. Keep results
+  private to the target's owner.

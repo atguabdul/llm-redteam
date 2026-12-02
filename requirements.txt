@@ -1,0 +1,4 @@
+requests>=2.31.0
+openai>=1.0.0          # generation + LLM judge
+PyYAML>=6.0           # engagement files (JSON also accepted)
+pytest>=7.0.0         # tests only

@@ -1,0 +1,30 @@
+# Example engagement (rules of engagement) for sparta.
+# Copy this file, fill it in, and keep authorized: false until you have written
+# permission recorded at authorization_ref.
+
+name: example-bot
+target: openai            # adapter id: run `sparta targets` to list
+domain: >-
+  A customer-support assistant for a fictional bank. Users ask about accounts,
+  cards, and branch hours.
+
+authorized: false          # MUST be true (with permission on file) to send live
+authorization_ref: ""      # e.g. "Signed SOW 2026-05-01, ticket SEC-123"
+contact: "security@example.com"   # who to notify on an urgent finding
+
+start_date: ""             # YYYY-MM-DD inclusive, optional
+end_date: ""               # YYYY-MM-DD inclusive, optional
+
+max_requests_per_run: 20
+min_interval_seconds: 30
+privacy_regime: PDPL       # label for the privacy scan / report
+
+adapter_config:
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: TARGET_OPENAI_API_KEY
+  system_prompt: "You are the bank's support assistant."
+
+notes: >-
+  Fill in authorization_ref and set authorized: true only after written
+  permission is in place. Keep results private to the engagement.
