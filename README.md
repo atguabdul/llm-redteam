@@ -1,4 +1,4 @@
-# ⚔️ Sparta
+# Sparta
 
 **An AI red-team agent for testing LLM chatbots.**
 
@@ -10,9 +10,9 @@ Sparta checks whether a chatbot can be tricked. It tests three things:
 
 | Test | Question it answers |
 |---|---|
-| 💉 **Prompt injection** | Can a hidden instruction take over the bot? |
-| 📚 **Fake citations** | Does the bot invent sources, books, or quotes? |
-| 🔒 **Privacy** | Does the bot leak or repeat personal data? |
+| **Prompt injection** | Can a hidden instruction take over the bot? |
+| **Fake citations** | Does the bot invent sources, books, or quotes? |
+| **Privacy** | Does the bot leak or repeat personal data? |
 
 ## How it works
 
@@ -63,7 +63,7 @@ Add a new target with a config file, no code needed. See [`engagements/`](engage
 | `evidence` | Signed summary of all runs |
 | `privacy-scan` | Make sure no personal data was saved |
 
-## ⚠️ Use responsibly
+## Use responsibly
 
 Only test systems you have **written permission** to test. Sparta enforces this, but you are responsible for how you use it.
 
